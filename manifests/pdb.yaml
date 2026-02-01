@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: contosoworkflow
+  labels:
+    app.kubernetes.io/name: contosoworkflow
+    app.kubernetes.io/part-of: contosoworkflow-project
+    kubernetes.azure.com/generator: devhub
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: contosoworkflow
